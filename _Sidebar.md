@@ -31,5 +31,5 @@ test <- fread("/mnt/project/ukbrapr_data/gp_clinical.tsv",
 Nuno and I had a meeting today, we talked about whether it is possible to use other tools to clean the dataset before we load them on the UKBRAP, like SQL, or python. There is redundant information in the GP file, for instance, the last three columns are not needed, and filter people whose conditions not on the LTCs list. This will reduce the server requirement. 
 
 
-2) Another critical issue is there is #ID# (eid) for each participant, but no id for the base data we downloaded using UKBAID. A lot of problems will arise when merge the datasets for the next step. 
+2) Another critical issue is that there is an #ID# (eid) for each participant, but there is no ID for the Parquet data we downloaded using UKBAID. Many problems will arise when merging the datasets for the next step. 
 

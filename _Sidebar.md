@@ -1,0 +1,33 @@
+# Load primary care data
+In my project I need to get access to primary care data, which seems an easy task. However, I have struggled for several months to find a solution, as most people used the local downloaded data rather than work on the UKB RAP. 
+The story changed on September 16, Nuno came across the ukbrapR package [ukbrapR](https://github.com/lcpilling/ukbrapR). So there is a way to download the GP data using ukbrapR::export_tables() to save the raw medical records files to the RAP persistent storage for the project. ~10Gb of text files are created. This will cost ~£0.15 per month to store in the RAP standard storage.
+I successfully download the data under the ukbrap folder. The next question is how to read it. 
+
+## Where to find the data 
+[All Projects]-[DARE]-ukbrapr_data
+
+## load data on UKBRAP
+You can easily use read.table to load the data after you get into your project.
+
+test <- read.table("/mnt/project/ukbrapr_data/cancer_registry.tsv", 
+                   header = TRUE,     # Set to TRUE if the first row contains column names
+                   sep = "\t",        # Specifies that the file is tab-separated
+                   stringsAsFactors = FALSE) # Prevents automatic conversion to factors
+
+### *issues*
+BUT, there are several issues so far. 
+1) as the example shows, it could easily read a small size dataset, e.g., the cancer_register.tsv which is 60MB. If I load the gp_clinical.tsv, which is around 4GB, the UKBRAP system crashes. It is even less likely to clean all the data on UKB RAP to create a clean dataset for analyses. What I do now is to read a small fraction of the data. This approach could be used for checking the code, but will need a solution in the future. 
+
+code below:
+
+test <- fread("/mnt/project/ukbrapr_data/gp_clinical.tsv", 
+              sep = "\t", 
+              header = TRUE, 
+              nrows = 1000000) # Adjust this number to approximately 10% based on file size
+
+### *suggestion or quesiton*
+Nuno and I had a meeting today, we talked about whether it is possible to use other tools to clean the dataset before we load them on the UKBRAP, like SQL, or python. There is redundant information in the GP file, for instance, the last three columns are not needed, and filter people whose conditions not on the LTCs list. This will reduce the server requirement. 
+
+
+2) Another critical issue is there is eid for each participant, but not on the 
+

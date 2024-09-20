@@ -17,10 +17,9 @@ test <- read.table("/mnt/project/ukbrapr_data/cancer_registry.tsv",
 ```
 ### *issues*
 BUT, there are several issues so far. 
-1) as the example shows, it could easily read a small size dataset, e.g., the cancer_register.tsv which is 60MB. If I load the gp_clinical.tsv, which is around 4GB, the UKBRAP system crashes. It is even less likely to clean all the data on UKB RAP to create a clean dataset for analyses. What I do now is to read a small fraction of the data. This approach could be used for testing the code, but will need a solution in the future. 
+1) As the example shows, it can easily read a small-sized dataset, such as the cancer_register.tsv, which is 60MB. However, if I load the gp_clinical.tsv, which is around 4GB, the UKBRAP system crashes. It is even less likely to clean all the data on UKB RAP to create a clean dataset for analysis. What I do now is read a small fraction of the data. This approach could be used for testing the code but will need a solution when work on the full sample.  
 
 code below:
-
 ```{r}
 test <- fread("/mnt/project/ukbrapr_data/gp_clinical.tsv", 
               sep = "\t", 
@@ -28,7 +27,7 @@ test <- fread("/mnt/project/ukbrapr_data/gp_clinical.tsv",
               nrows = 1000000) # Adjust this number to approximately 10% based on file size
 ```
 ### *suggestion or quesiton*
-Nuno and I had a meeting today, we talked about whether it is possible to use other tools to clean the dataset before we load them on the UKBRAP, like SQL, or python. There is redundant information in the GP file, for instance, the last three columns are not needed, and filter people whose conditions not on the LTCs list. This will reduce the server requirement. 
+Nuno and I had a meeting today, we talked about whether it is possible to use other more powerful tools to clean the dataset before we load them on the UKBRAP, like SQL, or python. There is redundant information in the GP file, for instance, the last three columns are not needed, and records of conditions are not on the LTCs list. This pre-cleaning will reduce the reliance on the server computation.
 
 
 2) Another critical issue is that there is an #ID# (eid) for each participant, but there is no ID for the Parquet data we downloaded using UKBAID. Many problems will arise when merging the datasets for the next step. 

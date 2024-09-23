@@ -32,3 +32,22 @@ Nuno and I had a meeting today, we talked about whether it is possible to use ot
 
 2) Another critical issue is that there is an #ID# (eid) for each participant, but there is no ID for the Parquet data we downloaded using UKBAID. Many problems will arise when merging the datasets for the next step. 
 
+## Option 2
+Alternatively, I could give up the current UKBAID package, and transit to use ukbrapR package.
+https://github.com/lcpilling/ukbrapR/tree/main
+The workflow is first to define the disease by its source, and code. Then retrieve all the data for each diseases. 
+Below is an example of depression. I could use the same approach to repeat for the 80 diseases, also use this package for other phenotype variables.
+but may require python environment. 
+
+```{r}
+codes_df_depression <- data.frame(
+  vocab_id = c("ICD10", "ICD10"),  # Specify the vocabularies used (e.g., ICD10)
+  code = c("F32", "F33"),          # Diagnostic codes (e.g., codes for Depression)
+  stringsAsFactors = FALSE          # Prevents factors if using older R versions
+)
+
+
+depression <- ukbrapR:::codes_df_depression
+# Retrieve data using the codes data frame
+result <- ukbrapR:::get_diagnoses(codes_df_depression)  # Replace 'get_emr_data' with the actual function name if different
+```

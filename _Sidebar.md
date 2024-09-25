@@ -43,7 +43,7 @@ but may require python environment.
 codes_df_depression <- data.frame(
   vocab_id = c("ICD10", "ICD10"),  # Specify the vocabularies used (e.g., ICD10)
   code = c("F32", "F33"),          # Diagnostic codes (e.g., codes for Depression)
-  stringsAsFactors = FALSE          # Prevents factors if using older R versions
+  stringsAsFactors = FALSE         # Prevents factors if using older R versions
 )
 
 

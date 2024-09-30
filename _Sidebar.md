@@ -1,5 +1,5 @@
 # Load primary care data
-In my project I need to get access to primary care data, which seems an easy task. However, I have struggled for several months to find a solution, as most people used the local downloaded data rather than work on the UKB RAP. 
+In my project, I need to get access to primary care data, which seems an easy task. However, I have struggled for several months to find a solution, as most people used the local downloaded data rather than work on the UKB RAP. 
 The story changed after came across the ukbrapR package [ukbrapR](https://github.com/lcpilling/ukbrapR). So there is a way to download the GP data using ukbrapR::export_tables() to save the raw medical records files to the RAP persistent storage for the project. ~10Gb of text files are created. This will cost ~£0.15 per month to store in the RAP standard storage.
 I successfully download the data under the ukbrap folder. The next question is how to read it. 
 

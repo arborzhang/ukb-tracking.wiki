@@ -10,7 +10,7 @@ pak::pak("steno-aarhus/ukbAid")
 ```
 
 #computer has Git configured properly, should get an output showing your user.email and user.name.
-ukbAid::setup_git_config("Jie_evezhang", "arbor.jiezhang@gmail.com")
+ukbAid::setup_git_config("name", "email")
 
 After this, you will get personal access token: 
 usethis::create_github_token()
